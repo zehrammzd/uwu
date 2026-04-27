@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>so sad</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #ffd6e8; /* baby pink */
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+        background: rgba(255,255,255,0.6);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 {
+        color: #d63384;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.2s;
+    }
+
+    #btn1 {
+        background: #ff69b4;
+        color: white;
+    }
+
+    #btn2 {
+        background: #ff85c1;
+        color: white;
+        position: absolute;
+    }
+
+    #yay {
+        position: fixed;
+        top: 20%;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 50px;
+        color: #d63384;
+        display: none;
+        z-index: 3;
+        font-weight: bold;
+    }
+
+    .confetti {
+        position: fixed;
+        top: -10px;
+        font-size: 20px;
+        animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh) rotate(360deg);
+        }
+    }
+</style>
+</head>
+<body>
+
+<div id="yay">YAYYY 🎉</div>
+
+<div class="container">
+    <h1>blokdan cixarirmisan meni?</h1>
+    <button id="btn1">hell yeah</button>
+    <button id="btn2">mlsf</button>
+</div>
+
+<script>
+const btn1 = document.getElementById("btn1");
+const btn2 = document.getElementById("btn2");
+const yay = document.getElementById("yay");
+
+function moveButton() {
+    let x = Math.random() * (window.innerWidth - 120);
+    let y = Math.random() * (window.innerHeight - 80);
+
+    btn2.style.left = x + "px";
+    btn2.style.top = y + "px";
+}
+
+// ONLY move slowly when user tries to approach
+btn2.addEventListener("mouseenter", () => {
+    setTimeout(moveButton, 150); // slower reaction
+});
+
+function createConfetti() {
+    const emojis = ["🎉","🎊","💖","✨","🥳"];
+
+    for (let i = 0; i < 40; i++) {
+        let conf = document.createElement("div");
+        conf.classList.add("confetti");
+        conf.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        conf.style.left = Math.random() * 100 + "vw";
+        conf.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(conf);
+
+        setTimeout(() => {
+            conf.remove();
+        }, 4000);
+    }
+}
+
+btn1.addEventListener("click", () => {
+    btn1.disabled = true;
+    btn1.innerText = "hehehe";
+
+    yay.style.display = "block";
+    createConfetti();
+
+    let interval = setInterval(moveButton, 400); // SLOW movement now
+
+    setTimeout(() => {
+        clearInterval(interval);
+        btn2.innerText = "al tutdun";
+        btn2.style.background = "#d63384";
+    }, 5000);
+});
+</script>
+
+</body>
+</html>
